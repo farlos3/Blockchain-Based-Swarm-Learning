@@ -300,7 +300,27 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 const short = (s, n = 12) => (s ? s.slice(0, n) + "…" : "—");
 const MODELS = ["logistic", "mlp", "mlp_deep", "cnn", "cnn_wide"];  // colour keys only
-const MODEL_COLOUR = (m) => `var(--${MODELS.includes(m) ? m.replace("_", "-") : "other"})`;
+// The chains of architecture/swarm-ids keep JSON in the model field of an update or an
+// aggregation, {"run": "<tag>", ...}: the weighting signals or the merge's weights. The page
+// groups and colours by that run tag. The older chains keep a plain model name, which is
+// returned untouched.
+const runTags = new Set();
+function modelOf(model) {
+  if (typeof model === "string" && model.charAt(0) === "{") {
+    try {
+      const parsed = JSON.parse(model);
+      if (parsed && typeof parsed.run === "string") {
+        runTags.add(parsed.run);
+        return parsed.run;
+      }
+    } catch (_) { /* not JSON after all: a plain name */ }
+  }
+  return model;
+}
+// a run tag has no fixed colour key, so it gets a hue of its own from a hash of the tag
+const runHue = (tag) => [...tag].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+const MODEL_COLOUR = (m) => runTags.has(m) ? `hsl(${runHue(m)} 62% 62%)`
+  : `var(--${MODELS.includes(m) ? m.replace("_", "-") : "other"})`;
 
 // rounds already fetched, keyed by round number; the ledger is append-only so a round
 // that has been read never changes and never needs fetching again
@@ -468,7 +488,7 @@ function renderChains(heights) {
 }
 
 function renderStats(rounds, online, error) {
-  const models = new Set(rounds.map((r) => cache.get(r)?.aggregation?.model).filter(Boolean));
+  const models = new Set(rounds.map((r) => modelOf(cache.get(r)?.aggregation?.model)).filter(Boolean));
   $("stats").innerHTML =
     `<span class="stat">chain <b>${esc(channel || "?")}</b></span>` +
     `<span class="stat">members <b>${config ? config.members.length : "?"}</b></span>` +
@@ -504,7 +524,7 @@ function renderChart(entries) {
 
   const byModel = new Map();
   for (const { aggregation } of points) {
-    const model = aggregation.model || "unknown";
+    const model = modelOf(aggregation.model) || "unknown";
     if (!byModel.has(model)) byModel.set(model, []);
     byModel.get(model).push(aggregation);
   }
@@ -591,7 +611,7 @@ function renderTraffic(entries) {
   }
   const byModel = new Map();
   for (const { aggregation, updates } of entries) {
-    const model = aggregation.model || "unknown";
+    const model = modelOf(aggregation.model) || "unknown";
     const stat = byModel.get(model) || { rounds: 0, offChain: 0, updates: 0 };
     stat.rounds += 1;
     stat.updates += updates.length;
@@ -630,7 +650,7 @@ function renderRounds(rounds) {
     const when = new Date(a.timestamp * 1000).toLocaleTimeString();
     const main = `<tr data-round="${round}">
       <td>#${round}</td>
-      <td><span class="tag" style="background:${MODEL_COLOUR(a.model)};color:#0f1216">${esc(a.model || "—")}</span></td>
+      <td><span class="tag" style="background:${MODEL_COLOUR(modelOf(a.model))};color:#0f1216">${esc(modelOf(a.model) || "—")}</span></td>
       <td style="color:var(--warn)">${esc(a.aggregator)}</td>
       <td>${a.participant_count}/${config ? config.members.length : "?"}</td>
       <td>${a.total_samples.toLocaleString()}</td>

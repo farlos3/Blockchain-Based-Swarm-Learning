@@ -1,0 +1,1556 @@
+{
+ "generated": "2026-10-29T23:36:35",
+ "seconds": 13.3,
+ "gateway": "http://127.0.0.1:8899",
+ "runs_dir": "results/runs",
+ "runs": 189,
+ "rounds": 5670,
+ "checks": 39786,
+ "failed": 0,
+ "check_names": {
+  "hash": "the aggregated model's hash on the chain = the record's global_hash",
+  "leader": "the round was closed by the leader the sha256 rule elects (recomputed here)",
+  "participants": "every node's update and the aggregation's participant list are on the chain",
+  "samples": "n_samples, class_counts and size_bytes on the chain = what the node trained with",
+  "info": "the aggregation's info on the chain = the record's info; update tags and score match",
+  "weights": "the weights recomputed from the chain's values = the weights the record used",
+  "fl_equal": "the FL record of the same pass has the same global_hash and info in every round",
+  "fl_equal_independent": "the separately trained FL-only twin (E3a) has the same global_hash and info"
+ },
+ "by_check": {
+  "hash": {
+   "passed": 5670,
+   "total": 5670
+  },
+  "leader": {
+   "passed": 5670,
+   "total": 5670
+  },
+  "participants": {
+   "passed": 5670,
+   "total": 5670
+  },
+  "samples": {
+   "passed": 5670,
+   "total": 5670
+  },
+  "info": {
+   "passed": 5670,
+   "total": 5670
+  },
+  "weights": {
+   "passed": 5670,
+   "total": 5670
+  },
+  "fl_equal_independent": {
+   "passed": 186,
+   "total": 186
+  },
+  "fl_equal": {
+   "passed": 5580,
+   "total": 5580
+  }
+ },
+ "constants": {
+  "lambda_kl": 1.0,
+  "trust_coefficients": [
+   0.4,
+   0.4,
+   0.2
+  ],
+  "trust_neutral": 0.5,
+  "tolerance": 1e-12
+ },
+ "per_aggregation": {
+  "fedavg": {
+   "runs": 36,
+   "rounds": 1080,
+   "checks": 7503,
+   "failed": 0,
+   "weights_max_abs_diff": 0.0,
+   "weights_exact_rounds": 1080
+  },
+  "perf": {
+   "runs": 30,
+   "rounds": 900,
+   "checks": 6330,
+   "failed": 0,
+   "weights_max_abs_diff": 0.0,
+   "weights_exact_rounds": 900
+  },
+  "kl": {
+   "runs": 30,
+   "rounds": 900,
+   "checks": 6330,
+   "failed": 0,
+   "weights_max_abs_diff": 0.0,
+   "weights_exact_rounds": 900
+  },
+  "trust": {
+   "runs": 33,
+   "rounds": 990,
+   "checks": 6963,
+   "failed": 0,
+   "weights_max_abs_diff": 0.0,
+   "weights_exact_rounds": 990
+  },
+  "coordmedian": {
+   "runs": 30,
+   "rounds": 900,
+   "checks": 6330,
+   "failed": 0,
+   "weights_max_abs_diff": 0.0,
+   "weights_exact_rounds": 900
+  },
+  "geomedian": {
+   "runs": 30,
+   "rounds": 900,
+   "checks": 6330,
+   "failed": 0,
+   "weights_max_abs_diff": 0.0,
+   "weights_exact_rounds": 900
+  }
+ },
+ "rotation": {
+  "swarm-sedge-bilstm": {
+   "members": 5,
+   "leaders": 5,
+   "led": {
+    "Org4MSP": 30,
+    "Org5MSP": 32,
+    "Org2MSP": 35,
+    "Org3MSP": 38,
+    "Org1MSP": 45
+   }
+  },
+  "swarm-sedge-cnn": {
+   "members": 5,
+   "leaders": 5,
+   "led": {
+    "Org3MSP": 459,
+    "Org4MSP": 410,
+    "Org2MSP": 405,
+    "Org1MSP": 451,
+    "Org5MSP": 435
+   }
+  },
+  "swarm-sedge-mlp": {
+   "members": 5,
+   "leaders": 5,
+   "led": {
+    "Org2MSP": 83,
+    "Org4MSP": 64,
+    "Org1MSP": 85,
+    "Org5MSP": 82,
+    "Org3MSP": 76
+   }
+  },
+  "swarm-sedge-transformer": {
+   "members": 5,
+   "leaders": 5,
+   "led": {
+    "Org1MSP": 48,
+    "Org4MSP": 29,
+    "Org5MSP": 33,
+    "Org2MSP": 34,
+    "Org3MSP": 36
+   }
+  },
+  "swarm-sedge10-mlp": {
+   "members": 10,
+   "leaders": 10,
+   "led": {
+    "Org4MSP": 8,
+    "Org9MSP": 1,
+    "Org8MSP": 3,
+    "Org3MSP": 5,
+    "Org10MSP": 1,
+    "Org7MSP": 4,
+    "Org2MSP": 3,
+    "Org1MSP": 2,
+    "Org6MSP": 2,
+    "Org5MSP": 1
+   }
+  },
+  "swarm-sedge3-mlp": {
+   "members": 3,
+   "leaders": 3,
+   "led": {
+    "Org1MSP": 9,
+    "Org3MSP": 14,
+    "Org2MSP": 7
+   }
+  },
+  "swarm-siomt-bilstm": {
+   "members": 5,
+   "leaders": 5,
+   "led": {
+    "Org1MSP": 48,
+    "Org4MSP": 29,
+    "Org5MSP": 33,
+    "Org2MSP": 34,
+    "Org3MSP": 36
+   }
+  },
+  "swarm-siomt-cnn": {
+   "members": 5,
+   "leaders": 5,
+   "led": {
+    "Org2MSP": 406,
+    "Org1MSP": 450,
+    "Org3MSP": 454,
+    "Org4MSP": 412,
+    "Org5MSP": 438
+   }
+  },
+  "swarm-siomt-mlp": {
+   "members": 5,
+   "leaders": 5,
+   "led": {
+    "Org1MSP": 48,
+    "Org4MSP": 29,
+    "Org5MSP": 33,
+    "Org2MSP": 34,
+    "Org3MSP": 36
+   }
+  },
+  "swarm-siomt-transformer": {
+   "members": 5,
+   "leaders": 5,
+   "led": {
+    "Org1MSP": 48,
+    "Org4MSP": 29,
+    "Org5MSP": 33,
+    "Org2MSP": 34,
+    "Org3MSP": 36
+   }
+  }
+ },
+ "failures": [],
+ "failures_total": 0,
+ "per_run": [
+  {
+   "run": "cost/sl-fedavg-seed1.json",
+   "channel": "swarm-sedge-mlp",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "cost/sl-fedavg-seed2.json",
+   "channel": "swarm-sedge-mlp",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "cost/sl-fedavg-seed3.json",
+   "channel": "swarm-sedge-mlp",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "cost/sl-trust-seed1.json",
+   "channel": "swarm-sedge-mlp",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "cost/sl-trust-seed2.json",
+   "channel": "swarm-sedge-mlp",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "cost/sl-trust-seed3.json",
+   "channel": "swarm-sedge-mlp",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-bilstm-dir0.5-none-coordmedian.json",
+   "channel": "swarm-sedge-bilstm",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-bilstm-dir0.5-none-fedavg.json",
+   "channel": "swarm-sedge-bilstm",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-bilstm-dir0.5-none-geomedian.json",
+   "channel": "swarm-sedge-bilstm",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-bilstm-dir0.5-none-kl.json",
+   "channel": "swarm-sedge-bilstm",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-bilstm-dir0.5-none-perf.json",
+   "channel": "swarm-sedge-bilstm",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-bilstm-dir0.5-none-trust.json",
+   "channel": "swarm-sedge-bilstm",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-focal-coordmedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-focal-fedavg.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-focal-geomedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-focal-kl.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-focal-perf.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-focal-trust.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-none-coordmedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-none-fedavg.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-none-geomedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-none-kl.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-none-perf.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-none-trust.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-oversample-coordmedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-oversample-fedavg.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-oversample-geomedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-oversample-kl.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-oversample-perf.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-oversample-trust.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-weighted-coordmedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-weighted-fedavg.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-weighted-geomedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-weighted-kl.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-weighted-perf.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.1-weighted-trust.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-focal-coordmedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-focal-fedavg.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-focal-geomedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-focal-kl.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-focal-perf.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-focal-trust.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-none-coordmedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-none-fedavg.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-none-geomedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-none-kl.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-none-perf.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-none-trust.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-oversample-coordmedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-oversample-fedavg.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-oversample-geomedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-oversample-kl.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-oversample-perf.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-oversample-trust.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-weighted-coordmedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-weighted-fedavg.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-weighted-geomedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-weighted-kl.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-weighted-perf.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-dir0.5-weighted-trust.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-focal-coordmedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-focal-fedavg.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-focal-geomedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-focal-kl.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-focal-perf.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-focal-trust.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-none-coordmedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-none-fedavg.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-none-geomedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-none-kl.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-none-perf.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-none-trust.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-oversample-coordmedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-oversample-fedavg.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-oversample-geomedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-oversample-kl.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-oversample-perf.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-oversample-trust.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-weighted-coordmedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-weighted-fedavg.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-weighted-geomedian.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-weighted-kl.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-weighted-perf.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-cnn-iid-weighted-trust.json",
+   "channel": "swarm-sedge-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-mlp-dir0.5-none-coordmedian.json",
+   "channel": "swarm-sedge-mlp",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-mlp-dir0.5-none-fedavg.json",
+   "channel": "swarm-sedge-mlp",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-mlp-dir0.5-none-geomedian.json",
+   "channel": "swarm-sedge-mlp",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-mlp-dir0.5-none-kl.json",
+   "channel": "swarm-sedge-mlp",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-mlp-dir0.5-none-perf.json",
+   "channel": "swarm-sedge-mlp",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-mlp-dir0.5-none-trust.json",
+   "channel": "swarm-sedge-mlp",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-transformer-dir0.5-none-coordmedian.json",
+   "channel": "swarm-sedge-transformer",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-transformer-dir0.5-none-fedavg.json",
+   "channel": "swarm-sedge-transformer",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-transformer-dir0.5-none-geomedian.json",
+   "channel": "swarm-sedge-transformer",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-transformer-dir0.5-none-kl.json",
+   "channel": "swarm-sedge-transformer",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-transformer-dir0.5-none-perf.json",
+   "channel": "swarm-sedge-transformer",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "edge/sl-transformer-dir0.5-none-trust.json",
+   "channel": "swarm-sedge-transformer",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-bilstm-dir0.5-none-coordmedian.json",
+   "channel": "swarm-siomt-bilstm",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-bilstm-dir0.5-none-fedavg.json",
+   "channel": "swarm-siomt-bilstm",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-bilstm-dir0.5-none-geomedian.json",
+   "channel": "swarm-siomt-bilstm",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-bilstm-dir0.5-none-kl.json",
+   "channel": "swarm-siomt-bilstm",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-bilstm-dir0.5-none-perf.json",
+   "channel": "swarm-siomt-bilstm",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-bilstm-dir0.5-none-trust.json",
+   "channel": "swarm-siomt-bilstm",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-focal-coordmedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-focal-fedavg.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-focal-geomedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-focal-kl.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-focal-perf.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-focal-trust.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-none-coordmedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-none-fedavg.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-none-geomedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-none-kl.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-none-perf.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-none-trust.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-oversample-coordmedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-oversample-fedavg.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-oversample-geomedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-oversample-kl.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-oversample-perf.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-oversample-trust.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-weighted-coordmedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-weighted-fedavg.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-weighted-geomedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-weighted-kl.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-weighted-perf.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.1-weighted-trust.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-focal-coordmedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-focal-fedavg.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-focal-geomedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-focal-kl.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-focal-perf.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-focal-trust.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-none-coordmedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-none-fedavg.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-none-geomedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-none-kl.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-none-perf.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-none-trust.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-oversample-coordmedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-oversample-fedavg.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-oversample-geomedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-oversample-kl.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-oversample-perf.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-oversample-trust.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-weighted-coordmedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-weighted-fedavg.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-weighted-geomedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-weighted-kl.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-weighted-perf.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-dir0.5-weighted-trust.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-focal-coordmedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-focal-fedavg.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-focal-geomedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-focal-kl.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-focal-perf.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-focal-trust.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-none-coordmedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-none-fedavg.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-none-geomedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-none-kl.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-none-perf.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-none-trust.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-oversample-coordmedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-oversample-fedavg.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-oversample-geomedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-oversample-kl.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-oversample-perf.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-oversample-trust.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-weighted-coordmedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-weighted-fedavg.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-weighted-geomedian.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-weighted-kl.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-weighted-perf.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-cnn-iid-weighted-trust.json",
+   "channel": "swarm-siomt-cnn",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-mlp-dir0.5-none-coordmedian.json",
+   "channel": "swarm-siomt-mlp",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-mlp-dir0.5-none-fedavg.json",
+   "channel": "swarm-siomt-mlp",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-mlp-dir0.5-none-geomedian.json",
+   "channel": "swarm-siomt-mlp",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-mlp-dir0.5-none-kl.json",
+   "channel": "swarm-siomt-mlp",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-mlp-dir0.5-none-perf.json",
+   "channel": "swarm-siomt-mlp",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-mlp-dir0.5-none-trust.json",
+   "channel": "swarm-siomt-mlp",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-transformer-dir0.5-none-coordmedian.json",
+   "channel": "swarm-siomt-transformer",
+   "aggregation": "coordmedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-transformer-dir0.5-none-fedavg.json",
+   "channel": "swarm-siomt-transformer",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-transformer-dir0.5-none-geomedian.json",
+   "channel": "swarm-siomt-transformer",
+   "aggregation": "geomedian",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-transformer-dir0.5-none-kl.json",
+   "channel": "swarm-siomt-transformer",
+   "aggregation": "kl",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-transformer-dir0.5-none-perf.json",
+   "channel": "swarm-siomt-transformer",
+   "aggregation": "perf",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "iomt/sl-transformer-dir0.5-none-trust.json",
+   "channel": "swarm-siomt-transformer",
+   "aggregation": "trust",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "scale/sl-nodes10.json",
+   "channel": "swarm-sedge10-mlp",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "scale/sl-nodes3.json",
+   "channel": "swarm-sedge3-mlp",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  },
+  {
+   "run": "scale/sl-nodes5.json",
+   "channel": "swarm-sedge-mlp",
+   "aggregation": "fedavg",
+   "rounds": 30,
+   "failed": 0
+  }
+ ]
+}

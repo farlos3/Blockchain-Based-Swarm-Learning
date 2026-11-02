@@ -1,0 +1,37 @@
+{
+  "paper": "SwarmSense-DNN, arXiv 2606.11803",
+  "source_text": "scratchpad/papers/swarmsense.txt (two-column layout; the columns are interleaved on the same lines)",
+  "dp_mechanism": {
+    "text_lines": "331-350 (Eq. 22-23, Differential Privacy for Feature Sharing)",
+    "feature_noise": "F~ = F + N(0, sigma_dp^2 I)",
+    "sigma_dp": "Delta * sqrt(2 ln(1.25/delta)) / epsilon_i",
+    "sensitivity_Delta": 1.0,
+    "delta": 1e-5,
+    "per_node_budget": "epsilon_i = epsilon / N",
+    "note": "the text sets epsilon = 1.0 and delta = 1e-5 for its experiments; Table V sweeps epsilon"
+  },
+  "table_V_privacy_budget": {
+    "text_lines": "514-522 (right column, interleaved with Table III; header 514-517, rows 519-522); prose lines 504-506 and 530-531 confirm 93.2% accuracy at eps=1, 94.3% attack resistance, leakage 0.847 -> 0.089",
+    "columns": ["accuracy_pct", "precision_pct", "recall_pct", "leakage", "privacy_utilization_pct", "attack_resistance_pct"],
+    "rows": {
+      "no_privacy": [96.2, 95.8, 96.6, 0.847, 0, 32.1],
+      "eps_10": [95.7, 95.2, 96.2, 0.234, 18.3, 78.4],
+      "eps_5": [94.9, 94.3, 95.5, 0.156, 31.7, 85.2],
+      "eps_1": [93.2, 92.5, 93.9, 0.089, 68.9, 94.3],
+      "eps_0.1": [89.8, 88.9, 90.7, 0.023, 94.4, 97.8]
+    }
+  },
+  "table_III_dataset_accuracy_pct": {
+    "text_lines": "514-523 (left column)",
+    "columns": ["swarm", "dist_gnn", "ensemble", "fedavg", "gain_pct"],
+    "rows": {
+      "IoT-23": [94.7, 89.1, 88.4, 84.6, 5.6],
+      "NSL-KDD": [96.2, 91.2, 90.6, 86.8, 5.0],
+      "CICIDS2017": [97.1, 92.8, 91.9, 88.3, 4.3],
+      "UNSW-NB15": [93.8, 87.3, 86.8, 82.4, 6.5],
+      "Industrial IoT": [95.4, 90.5, 89.7, 85.2, 4.9],
+      "Average": [95.44, 90.18, 89.48, 85.46, 5.26]
+    },
+    "no_privacy_row_note": "the No Privacy row of Table V (96.2/95.8/96.6) has the same accuracy as the NSL-KDD swarm row of Table III (96.2%)"
+  }
+}

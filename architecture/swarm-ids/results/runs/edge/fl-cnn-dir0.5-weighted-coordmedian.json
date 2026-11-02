@@ -1,0 +1,2122 @@
+{
+ "architecture": "fl",
+ "dataset": "edge",
+ "partition": "dir0.5",
+ "model": "cnn",
+ "aggregation": "coordmedian",
+ "imbalance": "weighted",
+ "seed": 42,
+ "data_seed": 42,
+ "device": "cuda",
+ "rounds": 30,
+ "hyper": {
+  "rounds": 30,
+  "epochs": 1,
+  "batch": 256,
+  "weight_decay": 0.0001,
+  "focal_gamma": 2.0
+ },
+ "learning_rate": 0.001,
+ "classes": [
+  "Normal",
+  "Backdoor",
+  "DDoS_HTTP",
+  "DDoS_ICMP",
+  "DDoS_TCP",
+  "DDoS_UDP",
+  "MITM",
+  "OS_Fingerprinting",
+  "Password",
+  "Port_Scanning",
+  "Ransomware",
+  "SQL_injection",
+  "Uploading",
+  "Vulnerability_scanner",
+  "XSS"
+ ],
+ "n_features": 54,
+ "benign": 0,
+ "nodes": [
+  {
+   "name": "node1",
+   "train": 67326,
+   "val": 7483,
+   "class_counts": [
+    49569,
+    662,
+    0,
+    384,
+    2497,
+    11418,
+    18,
+    200,
+    200,
+    277,
+    1383,
+    337,
+    87,
+    103,
+    191
+   ]
+  },
+  {
+   "name": "node2",
+   "train": 150668,
+   "val": 16742,
+   "class_counts": [
+    104373,
+    663,
+    2829,
+    2518,
+    15971,
+    10994,
+    79,
+    1,
+    10049,
+    54,
+    959,
+    764,
+    92,
+    21,
+    1301
+   ]
+  },
+  {
+   "name": "node3",
+   "train": 60411,
+   "val": 6714,
+   "class_counts": [
+    5930,
+    439,
+    970,
+    6181,
+    5519,
+    30600,
+    4,
+    358,
+    7448,
+    316,
+    269,
+    1256,
+    723,
+    199,
+    199
+   ]
+  },
+  {
+   "name": "node4",
+   "train": 82042,
+   "val": 9114,
+   "class_counts": [
+    47290,
+    491,
+    155,
+    18434,
+    1040,
+    9797,
+    171,
+    0,
+    275,
+    1039,
+    41,
+    338,
+    1776,
+    434,
+    761
+   ]
+  },
+  {
+   "name": "node5",
+   "train": 89549,
+   "val": 9951,
+   "class_counts": [
+    26364,
+    445,
+    818,
+    33201,
+    17061,
+    3884,
+    23,
+    161,
+    3974,
+    1014,
+    49,
+    3,
+    23,
+    2282,
+    247
+   ]
+  }
+ ],
+ "n_parameters": 81231,
+ "model_bytes": 324924,
+ "history": [
+  {
+   "round": 1,
+   "val_macro_f1": 0.3827682343669477,
+   "worst_node_f1": 0.3486695637650822,
+   "val_by_node": [
+    0.35401973634243683,
+    0.3486695637650822,
+    0.35614068025662954,
+    0.3615417971745258,
+    0.4242955921754751
+   ],
+   "train_seconds": [
+    0.4836007999256253,
+    2.0817851999308914,
+    1.063251500017941,
+    1.4684587999945506,
+    1.5647087000543252
+   ],
+   "train_wall": 2.0817851999308914,
+   "global_hash": "49c597e608a0b77bcff990002064b3d95523e34c9e9aa2a7824e5d56fabb5d62",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.007647399907000363,
+   "trace": {
+    "round": 1,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.007461500004865229,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 2,
+   "val_macro_f1": 0.4560573705151109,
+   "worst_node_f1": 0.3869711490204714,
+   "val_by_node": [
+    0.40339939841990097,
+    0.3869711490204714,
+    0.45231560402820864,
+    0.4496639738870066,
+    0.47524971426048507
+   ],
+   "train_seconds": [
+    1.2777665000176057,
+    2.6144500999944285,
+    1.1223949000705034,
+    1.471483699977398,
+    0.9190491000190377
+   ],
+   "train_wall": 2.6144500999944285,
+   "global_hash": "25e8f43e4b390875045552f1ef4816dd9ded2851153871d1482807f2af4fbc66",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.014888799982145429,
+   "trace": {
+    "round": 2,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.014571300009265542,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 3,
+   "val_macro_f1": 0.4813108710614477,
+   "worst_node_f1": 0.4082717273524174,
+   "val_by_node": [
+    0.4082717273524174,
+    0.4209681241998702,
+    0.475418561699477,
+    0.4775197471731833,
+    0.5012013576537763
+   ],
+   "train_seconds": [
+    1.1423685998888686,
+    2.677265000063926,
+    1.1191887999884784,
+    1.2134573999792337,
+    0.6377486999845132
+   ],
+   "train_wall": 2.677265000063926,
+   "global_hash": "16539f85757ac3555aac1f1badaf1958430cfabf73eb242393ca9b3bec623902",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.01646400010213256,
+   "trace": {
+    "round": 3,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.016149900038726628,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 4,
+   "val_macro_f1": 0.5325393973781913,
+   "worst_node_f1": 0.44968519612025587,
+   "val_by_node": [
+    0.44968519612025587,
+    0.45512496007254966,
+    0.545822046294829,
+    0.5327176050158358,
+    0.549615337049595
+   ],
+   "train_seconds": [
+    1.2610616000602022,
+    2.770215200027451,
+    1.1558078000089154,
+    0.5917042999062687,
+    0.6450928000267595
+   ],
+   "train_wall": 2.770215200027451,
+   "global_hash": "d1aff26e9c571da01177124fc269fe1392b29f79a1b957088678f8a3185b7f9c",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.014752900111488998,
+   "trace": {
+    "round": 4,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.014461399987339973,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 5,
+   "val_macro_f1": 0.5321368198413053,
+   "worst_node_f1": 0.4359633273260412,
+   "val_by_node": [
+    0.4701455094912118,
+    0.4359633273260412,
+    0.5317500550122968,
+    0.5194377365693091,
+    0.5379451253557453
+   ],
+   "train_seconds": [
+    1.255839699995704,
+    2.8024998999899253,
+    0.4682916000019759,
+    0.5434231999097392,
+    0.644320199964568
+   ],
+   "train_wall": 2.8024998999899253,
+   "global_hash": "5e7fc45a269a8f14dc669e5ae2f756534f7a5d5f55b3f042479206802fc7637b",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.02012760005891323,
+   "trace": {
+    "round": 5,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.019578299950808287,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 6,
+   "val_macro_f1": 0.5827615491892822,
+   "worst_node_f1": 0.47430877706709956,
+   "val_by_node": [
+    0.5284045616618026,
+    0.47430877706709956,
+    0.6133885449885905,
+    0.5904984428371275,
+    0.6008031125587292
+   ],
+   "train_seconds": [
+    1.1754356999881566,
+    1.9002744000172243,
+    0.3887921000132337,
+    0.5242636000039056,
+    0.5691836000187322
+   ],
+   "train_wall": 1.9002744000172243,
+   "global_hash": "8614b83e896143c10d223045d27a48ef63dd2d549333c39c5ced920a1e03a990",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.006823300034739077,
+   "trace": {
+    "round": 6,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.006649099988862872,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 7,
+   "val_macro_f1": 0.5852905739288428,
+   "worst_node_f1": 0.4760970804645129,
+   "val_by_node": [
+    0.5213031020537355,
+    0.4760970804645129,
+    0.6164127454954387,
+    0.5985387186267151,
+    0.5919491237849961
+   ],
+   "train_seconds": [
+    1.2116351999575272,
+    1.1358775000553578,
+    0.38934750005137175,
+    0.5231016000034288,
+    0.6295332000590861
+   ],
+   "train_wall": 1.2116351999575272,
+   "global_hash": "5073cfb38826890e65790c458449bd81f70605965442d6e0cedc9130e4e5ec02",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.006396000040695071,
+   "trace": {
+    "round": 7,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.0062278000405058265,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 8,
+   "val_macro_f1": 0.5603582321655078,
+   "worst_node_f1": 0.4514571124481767,
+   "val_by_node": [
+    0.5181025167491325,
+    0.4514571124481767,
+    0.5807510007825364,
+    0.6142092474094618,
+    0.5614907552223244
+   ],
+   "train_seconds": [
+    0.8673951999517158,
+    0.9694658999796957,
+    0.3887857000809163,
+    0.5310716000385582,
+    0.6333158999914303
+   ],
+   "train_wall": 0.9694658999796957,
+   "global_hash": "167cd4c98db034e18b6b77d75558d0389aef120a2ea101b02456ff5e8fa02f5e",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.006642800057306886,
+   "trace": {
+    "round": 8,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.006508099962957203,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 9,
+   "val_macro_f1": 0.5809822977749733,
+   "worst_node_f1": 0.47870903443035223,
+   "val_by_node": [
+    0.5229681163501047,
+    0.47870903443035223,
+    0.6031517551530885,
+    0.590154598013671,
+    0.5839893860457558
+   ],
+   "train_seconds": [
+    0.439228400005959,
+    0.977139399969019,
+    0.39399130002129823,
+    0.5902776999864727,
+    0.5798097999067977
+   ],
+   "train_wall": 0.977139399969019,
+   "global_hash": "7aed13815f148b76afef413fe9defa16fe072a08d2561f64b77fb2920ec74f97",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.006606700015254319,
+   "trace": {
+    "round": 9,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.006474899942986667,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 10,
+   "val_macro_f1": 0.5985700590511822,
+   "worst_node_f1": 0.48621402380697193,
+   "val_by_node": [
+    0.5297359853628716,
+    0.48621402380697193,
+    0.6213790159119146,
+    0.6045397715377491,
+    0.6066267424018051
+   ],
+   "train_seconds": [
+    0.45874500006902963,
+    1.039372400031425,
+    0.39980080001987517,
+    0.5360235999105498,
+    0.5828472999855876
+   ],
+   "train_wall": 1.039372400031425,
+   "global_hash": "0de2078adba8d60c6a1329eb9c1b80fa3a44f8b6cc681dda6bb482b262c5ac03",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.006553400075063109,
+   "trace": {
+    "round": 10,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.006409399909898639,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 11,
+   "val_macro_f1": 0.5649263568632574,
+   "worst_node_f1": 0.45913313220376284,
+   "val_by_node": [
+    0.49024264477916535,
+    0.45913313220376284,
+    0.6003288414389972,
+    0.6121061451856091,
+    0.5626041149493927
+   ],
+   "train_seconds": [
+    0.44309979991521686,
+    1.0410843000281602,
+    0.396674899966456,
+    0.5402770999353379,
+    0.7561753999907523
+   ],
+   "train_wall": 1.0410843000281602,
+   "global_hash": "a2f54a62b87041c62646755b28ac99587bb230b5d419f381f8b98198266c4ce8",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.006323499954305589,
+   "trace": {
+    "round": 11,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.006183700053952634,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 12,
+   "val_macro_f1": 0.542257891364951,
+   "worst_node_f1": 0.4490236784201144,
+   "val_by_node": [
+    0.47715526478325093,
+    0.4490236784201144,
+    0.5695539702034539,
+    0.6259098964454459,
+    0.5383720425244002
+   ],
+   "train_seconds": [
+    0.6758195000002161,
+    0.9869140000082552,
+    0.39894049998838454,
+    1.0045483999419957,
+    1.6149901000317186
+   ],
+   "train_wall": 1.6149901000317186,
+   "global_hash": "6259e7301f99ae9c25f11626930169c7652a109ec8acca69247a75ff6898fa80",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.007164300070144236,
+   "trace": {
+    "round": 12,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.0070229999255388975,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 13,
+   "val_macro_f1": 0.5576383284694644,
+   "worst_node_f1": 0.4477202618981949,
+   "val_by_node": [
+    0.5017294513025081,
+    0.4477202618981949,
+    0.5812702772309292,
+    0.6435337311484949,
+    0.5467529279882071
+   ],
+   "train_seconds": [
+    0.6453129999572411,
+    1.1776236000005156,
+    1.0999559999909252,
+    1.494488999946043,
+    1.6077711000107229
+   ],
+   "train_wall": 1.6077711000107229,
+   "global_hash": "d0c91894472a709955712172d5ef4217130a609b80ab9478fd9bb7fb1c099d0d",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.010115999961271882,
+   "trace": {
+    "round": 13,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.009888700093142688,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 14,
+   "val_macro_f1": 0.5886556467559129,
+   "worst_node_f1": 0.48064536274478076,
+   "val_by_node": [
+    0.5289722183337641,
+    0.48064536274478076,
+    0.6211303814060789,
+    0.628444852554294,
+    0.5608801027777569
+   ],
+   "train_seconds": [
+    0.626629599952139,
+    2.531602200004272,
+    1.0877774000400677,
+    1.486801699968055,
+    1.564089099992998
+   ],
+   "train_wall": 2.531602200004272,
+   "global_hash": "5346d1395f78ced43e67af0b1e59b81d3b6d1bc6873c6f7785ebebabd636c88d",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.007861300022341311,
+   "trace": {
+    "round": 14,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.00764939992222935,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 15,
+   "val_macro_f1": 0.5856876520676184,
+   "worst_node_f1": 0.4919144326130214,
+   "val_by_node": [
+    0.5163163451736893,
+    0.4919144326130214,
+    0.6229288499849018,
+    0.6281606502414899,
+    0.5727249826052573
+   ],
+   "train_seconds": [
+    1.4882849999703467,
+    2.6946540001081303,
+    1.094055900000967,
+    1.5013260999694467,
+    0.596304600010626
+   ],
+   "train_wall": 2.6946540001081303,
+   "global_hash": "786c8f89cab617ad377f82851ed6488bab78af9b1a3448a6ee8e7f0a5a45fdae",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.007050900021567941,
+   "trace": {
+    "round": 15,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.006910099997185171,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 16,
+   "val_macro_f1": 0.5887736493272978,
+   "worst_node_f1": 0.47906264932142784,
+   "val_by_node": [
+    0.5707605104650412,
+    0.47906264932142784,
+    0.6008275131094908,
+    0.6680714789905615,
+    0.5493207821860113
+   ],
+   "train_seconds": [
+    1.2428060999372974,
+    2.685541499988176,
+    1.1215115000959486,
+    0.5716118999989703,
+    0.5886644000420347
+   ],
+   "train_wall": 2.685541499988176,
+   "global_hash": "fea504d08c93f85e7ca3713baef44610708f183f578463cfa67076162f57e340",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.006639300030656159,
+   "trace": {
+    "round": 16,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.00649990001693368,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 17,
+   "val_macro_f1": 0.5871824604753394,
+   "worst_node_f1": 0.4661860787896546,
+   "val_by_node": [
+    0.5964217493160475,
+    0.4661860787896546,
+    0.6022923644162892,
+    0.6551845665255633,
+    0.5414509915011968
+   ],
+   "train_seconds": [
+    1.2027751000132412,
+    2.7336669000796974,
+    0.41006659995764494,
+    0.5410378000233322,
+    0.5918886000290513
+   ],
+   "train_wall": 2.7336669000796974,
+   "global_hash": "a2d13f4553be2a96bb53147ca56efa10751cc1a9cd3b8aed85043126718be365",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.006609499920159578,
+   "trace": {
+    "round": 17,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.006469000014476478,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 18,
+   "val_macro_f1": 0.6265291008868239,
+   "worst_node_f1": 0.5174096387306804,
+   "val_by_node": [
+    0.635053506300551,
+    0.5174096387306804,
+    0.6496118592819261,
+    0.645519291194743,
+    0.567302742400298
+   ],
+   "train_seconds": [
+    1.2106807000236586,
+    2.0380939999595284,
+    0.39778220001608133,
+    0.5408567000413314,
+    0.5862106001004577
+   ],
+   "train_wall": 2.0380939999595284,
+   "global_hash": "0863f526a66a48391f77c86f13781e5e5ca1621fb61a3daa38fff53f45310f3b",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.006632199976593256,
+   "trace": {
+    "round": 18,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.006491800071671605,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 19,
+   "val_macro_f1": 0.6244956653249896,
+   "worst_node_f1": 0.5160118543502229,
+   "val_by_node": [
+    0.6057123176340757,
+    0.5160118543502229,
+    0.6521687601264439,
+    0.6476006131195563,
+    0.5705030621352859
+   ],
+   "train_seconds": [
+    1.2472283999668434,
+    1.0568546999711543,
+    0.39861769997514784,
+    0.5400901000248268,
+    0.644630299997516
+   ],
+   "train_wall": 1.2472283999668434,
+   "global_hash": "118ebf969138722757d80ea45253aad83efb4394b094b9ae598a25a284667b52",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.009093200089409947,
+   "trace": {
+    "round": 19,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.008898900006897748,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 20,
+   "val_macro_f1": 0.5932431251759368,
+   "worst_node_f1": 0.48354063082887194,
+   "val_by_node": [
+    0.5832827561488851,
+    0.48354063082887194,
+    0.6048653176848529,
+    0.6661093730680495,
+    0.5470674455887887
+   ],
+   "train_seconds": [
+    0.44265940005425364,
+    0.988632700056769,
+    0.3977874999400228,
+    0.5971058999421075,
+    0.5855495999567211
+   ],
+   "train_wall": 0.988632700056769,
+   "global_hash": "ead58796ecd48496b9dba878105627ca188e434e6b946f14d7421bad3382144e",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.014107600087299943,
+   "trace": {
+    "round": 20,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.01395960000809282,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 21,
+   "val_macro_f1": 0.6241822910882767,
+   "worst_node_f1": 0.5271746369594681,
+   "val_by_node": [
+    0.5917659130408838,
+    0.5271746369594681,
+    0.6513446436619222,
+    0.6455103639823828,
+    0.5813048723728146
+   ],
+   "train_seconds": [
+    0.9423724999651313,
+    0.9843365999404341,
+    0.40032400004565716,
+    0.543433100101538,
+    0.6362312999553978
+   ],
+   "train_wall": 0.9843365999404341,
+   "global_hash": "8aee31d75bada3b8f17c14a7b8906f5ab3146daf0f6aab58189445eb4be33c95",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.006463099969550967,
+   "trace": {
+    "round": 21,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.006322499946691096,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 22,
+   "val_macro_f1": 0.6156440993008695,
+   "worst_node_f1": 0.5072370847627705,
+   "val_by_node": [
+    0.559074153142476,
+    0.5072370847627705,
+    0.6346895520605623,
+    0.6422054668704658,
+    0.5644263988901712
+   ],
+   "train_seconds": [
+    0.4487962001003325,
+    0.9843805000418797,
+    0.399101399932988,
+    0.5919566999655217,
+    0.5848497000988573
+   ],
+   "train_wall": 0.9843805000418797,
+   "global_hash": "f1526a98fd8fc8165e104230c9392e20b8ae5d6b22ebb1098fbc93c97e1ba75a",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.006995900068432093,
+   "trace": {
+    "round": 22,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.00685400003567338,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 23,
+   "val_macro_f1": 0.6018819208728955,
+   "worst_node_f1": 0.491479969184661,
+   "val_by_node": [
+    0.5986285350245995,
+    0.491479969184661,
+    0.6348689522339386,
+    0.630204875217397,
+    0.5465163611371897
+   ],
+   "train_seconds": [
+    0.4533465000567958,
+    1.055899400031194,
+    0.39879880007356405,
+    0.5410342999966815,
+    0.5860610000090674
+   ],
+   "train_wall": 1.055899400031194,
+   "global_hash": "50062a3e108d47a0f6cacc4054ca294e1289841b2ad471b4153c580ca7e30fec",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.00674150011036545,
+   "trace": {
+    "round": 23,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.006598799955099821,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 24,
+   "val_macro_f1": 0.6019101942429141,
+   "worst_node_f1": 0.5061709007307357,
+   "val_by_node": [
+    0.6009527475340594,
+    0.5061709007307357,
+    0.6108346111359139,
+    0.6679950472709285,
+    0.5365335158506299
+   ],
+   "train_seconds": [
+    0.4643705999478698,
+    1.0397143999580294,
+    0.3968335000099614,
+    0.5378343999618664,
+    0.9446777000557631
+   ],
+   "train_wall": 1.0397143999580294,
+   "global_hash": "f2c12e82fa9f352d712795f8cc817905a9c86a30bf2d1c04d9b2508a0f5b0c3b",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.006920999847352505,
+   "trace": {
+    "round": 24,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.006783599965274334,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 25,
+   "val_macro_f1": 0.6168265830364423,
+   "worst_node_f1": 0.5171775980363975,
+   "val_by_node": [
+    0.610884507583882,
+    0.5171775980363975,
+    0.6183124094149819,
+    0.6764221596997134,
+    0.5745749324052428
+   ],
+   "train_seconds": [
+    0.7232432999880984,
+    0.9797369999578223,
+    0.39858579996507615,
+    0.9671424999833107,
+    1.6200122000882402
+   ],
+   "train_wall": 1.6200122000882402,
+   "global_hash": "4e917a8815a259aac785974ba1fbbfbe47f53b73ecef1c747f9df85908d1f3fc",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.0077584999380633235,
+   "trace": {
+    "round": 25,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.0076092000817880034,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 26,
+   "val_macro_f1": 0.6016719576094037,
+   "worst_node_f1": 0.5010355422696507,
+   "val_by_node": [
+    0.5602782371599823,
+    0.5010355422696507,
+    0.6192405810339865,
+    0.6646301048608088,
+    0.5598465985394834
+   ],
+   "train_seconds": [
+    0.5978930999990553,
+    0.9828703999519348,
+    1.0172692999476567,
+    1.4859999000327662,
+    1.59114950010553
+   ],
+   "train_wall": 1.59114950010553,
+   "global_hash": "11d2972f61e585662cf15b0913d090de7e3d305a6be08d43bf84c044a7fa74cd",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.010100199957378209,
+   "trace": {
+    "round": 26,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.009835400036536157,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 27,
+   "val_macro_f1": 0.6228741760030452,
+   "worst_node_f1": 0.5259690387220126,
+   "val_by_node": [
+    0.5929219006859986,
+    0.5259690387220126,
+    0.6580301705477964,
+    0.6436216887587219,
+    0.5781382669676519
+   ],
+   "train_seconds": [
+    0.6267761000199243,
+    2.1760079000378028,
+    1.0975988999707624,
+    1.489278299966827,
+    1.616852100007236
+   ],
+   "train_wall": 2.1760079000378028,
+   "global_hash": "a91c3f27a90d62c8f3878a75735592d12fa906b8e894ae273dac74f1ad3af3e8",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.007411300088278949,
+   "trace": {
+    "round": 27,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.007237599929794669,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 28,
+   "val_macro_f1": 0.6259442374533529,
+   "worst_node_f1": 0.52947973513557,
+   "val_by_node": [
+    0.563771349910966,
+    0.52947973513557,
+    0.6517180395461204,
+    0.6510810093874183,
+    0.5798887640434616
+   ],
+   "train_seconds": [
+    1.4533140000421554,
+    2.703581199981272,
+    1.0960520999506116,
+    1.513320800033398,
+    0.6217153000179678
+   ],
+   "train_wall": 2.703581199981272,
+   "global_hash": "f5f87c3e58bfba4885f48f5d801fd7b9cb80affdd88b59aef1f7c37cb29a8944",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.006867399904876947,
+   "trace": {
+    "round": 28,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.006704600062221289,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 29,
+   "val_macro_f1": 0.6225142223759069,
+   "worst_node_f1": 0.5206003613808681,
+   "val_by_node": [
+    0.5977338495071116,
+    0.5206003613808681,
+    0.6434167506958178,
+    0.641083167496963,
+    0.5726225068884447
+   ],
+   "train_seconds": [
+    1.2012399999657646,
+    2.6754120000405237,
+    1.1244497000006959,
+    0.811078600003384,
+    0.5893966000294313
+   ],
+   "train_wall": 2.6754120000405237,
+   "global_hash": "6273b340dd2406af5b06a71944f720eb201f866a77bd716ed8c722ce476085fc",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.0086965998634696,
+   "trace": {
+    "round": 29,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.008485999889671803,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  },
+  {
+   "round": 30,
+   "val_macro_f1": 0.6183383151161603,
+   "worst_node_f1": 0.5127697798717591,
+   "val_by_node": [
+    0.6046943054901963,
+    0.5127697798717591,
+    0.6228370425934384,
+    0.6822511647773154,
+    0.5879538899360123
+   ],
+   "train_seconds": [
+    1.2156239000614733,
+    2.6890675000613555,
+    0.6866735999938101,
+    0.5365117000183091,
+    0.5849442000035197
+   ],
+   "train_wall": 2.6890675000613555,
+   "global_hash": "bd0442a48b9e7233d167d8f5bfc836135854cd1a6eeeb500c4e095467e2af2c1",
+   "info": {
+    "method": "coordmedian",
+    "weights": []
+   },
+   "coordination_seconds": 0.00688660005107522,
+   "trace": {
+    "round": 30,
+    "leader": "server",
+    "accepted": 5,
+    "rejected": 0,
+    "merge_s": 0.006746199913322926,
+    "upload_bytes": 1624620,
+    "download_bytes": 1624620,
+    "coordination_s": 0.0,
+    "verified": true
+   }
+  }
+ ],
+ "test": {
+  "macro_f1": 0.6099989746415446,
+  "accuracy": 0.90125,
+  "balanced_accuracy": 0.6644229327617661,
+  "weighted_f1": 0.9194884366478573,
+  "per_class": {
+   "Normal": {
+    "precision": 1.0,
+    "recall": 0.9965679469381459,
+    "f1": 0.9982810236600675,
+    "support": 51864
+   },
+   "Backdoor": {
+    "precision": 0.574095682613769,
+    "recall": 0.82,
+    "f1": 0.6753603294440632,
+    "support": 600
+   },
+   "DDoS_HTTP": {
+    "precision": 0.9971098265895953,
+    "recall": 0.32547169811320753,
+    "f1": 0.4907539118065433,
+    "support": 1060
+   },
+   "DDoS_ICMP": {
+    "precision": 1.0,
+    "recall": 0.9866518353726362,
+    "f1": 0.9932810750279956,
+    "support": 13485
+   },
+   "DDoS_TCP": {
+    "precision": 1.0,
+    "recall": 0.5875053487376979,
+    "f1": 0.7401617250673854,
+    "support": 9348
+   },
+   "DDoS_UDP": {
+    "precision": 1.0,
+    "recall": 0.9998649743451256,
+    "f1": 0.9999324826142731,
+    "support": 14812
+   },
+   "MITM": {
+    "precision": 0.9629629629629629,
+    "recall": 0.9512195121951219,
+    "f1": 0.9570552147239264,
+    "support": 82
+   },
+   "OS_Fingerprinting": {
+    "precision": 0.28,
+    "recall": 0.665,
+    "f1": 0.39407407407407413,
+    "support": 200
+   },
+   "Password": {
+    "precision": 0.8449351896303409,
+    "recall": 0.36109971276159214,
+    "f1": 0.5059652148914762,
+    "support": 4874
+   },
+   "Port_Scanning": {
+    "precision": 0.1076923076923077,
+    "recall": 0.9566666666666667,
+    "f1": 0.19359190556492414,
+    "support": 600
+   },
+   "Ransomware": {
+    "precision": 0.8043478260869565,
+    "recall": 0.37,
+    "f1": 0.5068493150684931,
+    "support": 600
+   },
+   "SQL_injection": {
+    "precision": 0.8306451612903226,
+    "recall": 0.17166666666666666,
+    "f1": 0.2845303867403315,
+    "support": 600
+   },
+   "Uploading": {
+    "precision": 0.4524793388429752,
+    "recall": 0.365,
+    "f1": 0.4040590405904059,
+    "support": 600
+   },
+   "Vulnerability_scanner": {
+    "precision": 0.9018302828618968,
+    "recall": 0.802962962962963,
+    "f1": 0.8495297805642634,
+    "support": 675
+   },
+   "XSS": {
+    "precision": 0.08987654320987655,
+    "recall": 0.6066666666666667,
+    "f1": 0.15655913978494623,
+    "support": 600
+   }
+  },
+  "binary": {
+   "detection_rate": 1.0,
+   "fpr": 0.00343205306185408,
+   "precision": 0.9963157676863849,
+   "f1": 0.9981544841886988
+  },
+  "confusion": [
+   [
+    51686,
+    37,
+    0,
+    0,
+    0,
+    0,
+    3,
+    75,
+    0,
+    16,
+    7,
+    0,
+    40,
+    0,
+    0
+   ],
+   [
+    0,
+    492,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    0,
+    15,
+    29,
+    0,
+    57,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    345,
+    0,
+    0,
+    0,
+    0,
+    0,
+    66,
+    261,
+    0,
+    1,
+    0,
+    24,
+    363
+   ],
+   [
+    0,
+    0,
+    0,
+    13305,
+    0,
+    0,
+    0,
+    180,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    5492,
+    0,
+    0,
+    0,
+    0,
+    3855,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    14810,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    78,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    133,
+    0,
+    12,
+    3,
+    0,
+    52,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    1760,
+    426,
+    2,
+    0,
+    0,
+    0,
+    2683
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    21,
+    0,
+    574,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    245,
+    0,
+    0,
+    0,
+    0,
+    0,
+    24,
+    0,
+    26,
+    222,
+    0,
+    83,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    102,
+    59,
+    1,
+    103,
+    0,
+    0,
+    335
+   ],
+   [
+    0,
+    83,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    54,
+    27,
+    0,
+    0,
+    219,
+    0,
+    216
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    16,
+    9,
+    0,
+    20,
+    1,
+    542,
+    86
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    27,
+    85,
+    50,
+    7,
+    0,
+    32,
+    35,
+    364
+   ]
+  ],
+  "loss": 0.167212575674057,
+  "n": 100000
+ },
+ "test_unseen": {
+  "macro_f1": 0.6759532275412706,
+  "accuracy": 0.9691269385410684,
+  "balanced_accuracy": 0.7644358870834446,
+  "weighted_f1": 0.9824486627256982,
+  "per_class": {
+   "Normal": {
+    "precision": 1.0,
+    "recall": 0.8162650602409639,
+    "f1": 0.8988391376451079,
+    "support": 664
+   },
+   "Backdoor": {
+    "precision": 0.025,
+    "recall": 1.0,
+    "f1": 0.04878048780487806,
+    "support": 1
+   },
+   "DDoS_HTTP": {
+    "precision": 0.9166666666666666,
+    "recall": 0.8461538461538461,
+    "f1": 0.8799999999999999,
+    "support": 13
+   },
+   "DDoS_ICMP": {
+    "precision": 1.0,
+    "recall": 0.9832179567862387,
+    "f1": 0.991537973344616,
+    "support": 4767
+   },
+   "DDoS_TCP": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 0
+   },
+   "DDoS_UDP": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 1406
+   },
+   "MITM": {
+    "precision": 0.9491525423728814,
+    "recall": 1.0,
+    "f1": 0.9739130434782608,
+    "support": 56
+   },
+   "OS_Fingerprinting": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 0
+   },
+   "Password": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 0
+   },
+   "Port_Scanning": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 0
+   },
+   "Ransomware": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 1
+   },
+   "SQL_injection": {
+    "precision": 0.6521739130434783,
+    "recall": 1.0,
+    "f1": 0.7894736842105263,
+    "support": 15
+   },
+   "Uploading": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 1
+   },
+   "Vulnerability_scanner": {
+    "precision": 0.9666666666666667,
+    "recall": 0.7631578947368421,
+    "f1": 0.8529411764705883,
+    "support": 38
+   },
+   "XSS": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 2
+   }
+  },
+  "binary": {
+   "detection_rate": 1.0,
+   "fpr": 0.18373493975903615,
+   "precision": 0.9810028028651511,
+   "f1": 0.9904103128438926
+  },
+  "confusion": [
+   [
+    542,
+    37,
+    0,
+    0,
+    0,
+    0,
+    3,
+    42,
+    0,
+    0,
+    0,
+    0,
+    40,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    4687,
+    0,
+    0,
+    0,
+    80,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1406,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    56,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    1,
+    29,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2
+   ]
+  ],
+  "loss": 0.10811425000429153,
+  "n": 6964
+ },
+ "final_hash": "bd0442a48b9e7233d167d8f5bfc836135854cd1a6eeeb500c4e095467e2af2c1",
+ "bytes_exchanged": 97477200,
+ "seconds": {
+  "train": 55.74692910048179,
+  "train_sum": 152.55465180031024,
+  "coordination": 0.26334280031733215,
+  "wall": 280.280985099962
+ },
+ "trained_with": [
+  "fl",
+  "sl"
+ ],
+ "coordinator": {
+  "topology": "star",
+  "aggregator": "server",
+  "rounds": 30
+ },
+ "experiment": "E2",
+ "experiments": [
+  "E2"
+ ],
+ "n_nodes": 5,
+ "rows_budget": 500000,
+ "rows": 500000,
+ "resources": {
+  "seconds": 280.65,
+  "samples": 268,
+  "interval_s": 1.0,
+  "host": {
+   "cpu_pct_mean": 27.8,
+   "cpu_pct_peak": 71.3,
+   "ram_mb_mean": 22031.0,
+   "ram_mb_peak": 22627.0,
+   "ram_pct_peak": 93.3,
+   "gpu_util_mean": 70.4,
+   "gpu_util_peak": 100.0,
+   "gpu_mem_mb_peak": 5072.0
+  },
+  "process": {
+   "rss_peak_mb": 601.3,
+   "rss_mean_mb": 586.5,
+   "cuda_peak_mb": 1556.4
+  },
+  "fabric": {
+   "channel": "swarm-sedge-cnn",
+   "window_seconds": 280.93,
+   "blocks": 60.0,
+   "transactions": 180.0,
+   "ledger_bytes": 15310848,
+   "cpu_seconds": {
+    "orderer": 2.29,
+    "Org1MSP": 32.67,
+    "Org2MSP": 31.63,
+    "Org3MSP": 32.28,
+    "Org4MSP": 27.43,
+    "Org5MSP": 27.7,
+    "Org6MSP": 10.67,
+    "Org7MSP": 9.18,
+    "Org8MSP": 9.11,
+    "Org9MSP": 9.09,
+    "Org10MSP": 9.13
+   },
+   "peer_cpu_seconds": 198.89,
+   "orderer_cpu_seconds": 2.29,
+   "resident_mb_peak": {
+    "orderer": 298.2,
+    "Org1MSP": 177.0,
+    "Org2MSP": 159.2,
+    "Org3MSP": 163.5,
+    "Org4MSP": 150.5,
+    "Org5MSP": 150.2,
+    "Org6MSP": 102.6,
+    "Org7MSP": 103.9,
+    "Org8MSP": 98.4,
+    "Org9MSP": 98.8,
+    "Org10MSP": 98.7
+   },
+   "cost": {
+    "rounds": 30,
+    "nodes": 5,
+    "wall_seconds": 280.9,
+    "blocks": 60.0,
+    "transactions": 180.0,
+    "per_round": {
+     "wall_seconds": 9.36,
+     "blocks": 2.0,
+     "transactions": 6.0,
+     "peer_cpu_seconds": 6.63,
+     "orderer_cpu_seconds": 0.08,
+     "ledger_bytes": 510361,
+     "off_chain_bytes": 2599392
+    },
+    "per_transaction": {
+     "peer_cpu_seconds": 1.105,
+     "ledger_bytes": 85060
+    },
+    "cpu_seconds_by_node": {
+     "orderer": 2.29,
+     "Org1MSP": 32.67,
+     "Org2MSP": 31.63,
+     "Org3MSP": 32.28,
+     "Org4MSP": 27.43,
+     "Org5MSP": 27.7,
+     "Org6MSP": 10.67,
+     "Org7MSP": 9.18,
+     "Org8MSP": 9.11,
+     "Org9MSP": 9.09,
+     "Org10MSP": 9.13
+    },
+    "peak_resident_mb": {
+     "orderer": 298.2,
+     "Org1MSP": 177.0,
+     "Org2MSP": 159.2,
+     "Org3MSP": 163.5,
+     "Org4MSP": 150.5,
+     "Org5MSP": 150.2,
+     "Org6MSP": 102.6,
+     "Org7MSP": 103.9,
+     "Org8MSP": 98.4,
+     "Org9MSP": 98.8,
+     "Org10MSP": 98.7
+    }
+   }
+  },
+  "containers": null,
+  "errors": {},
+  "concurrent_lanes": 2
+ },
+ "elapsed_s": 281.27,
+ "finished": "2026-10-29T19:34:42",
+ "channel": "swarm-sedge-cnn"
+}

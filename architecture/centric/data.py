@@ -45,6 +45,7 @@ from sklearn.model_selection import train_test_split
 
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "data" / "raw"
+DATASET = HERE.parent.parent / "dataset"      # the shared raw releases: CICIoT2023, Edge-IIoTset, CICIoMT2024
 
 GLOBAL_SEED = 42
 TEST_SHARE = 0.20
@@ -137,20 +138,20 @@ DATASETS = {spec.name: spec for spec in (EDGE, CIC, TII)}
 # 45.0M rows instead, so this copy of the original, kept on Hugging Face, is the one that
 # matches the paper. Its two files together are the whole release.
 HF_FILES = {
-    "cic-neto/train.parquet":
+    "CICIoT2023/neto/train.parquet":
         ("lacg030175/CIC-IoT-2023-neto-full", "random/train-00000-of-00001.parquet"),
-    "cic-neto/test.parquet":
+    "CICIoT2023/neto/test.parquet":
         ("lacg030175/CIC-IoT-2023-neto-full", "random/test-00000-of-00001.parquet"),
 }
-CIC_FULL = [RAW / "cic-neto/train.parquet", RAW / "cic-neto/test.parquet"]
+CIC_FULL = [DATASET / "CICIoT2023/neto/train.parquet", DATASET / "CICIoT2023/neto/test.parquet"]
 
 # Public Kaggle datasets, fetched anonymously through the same URLs the dataset pages give
 # for curl. Each URL redirects to a signed storage link.
 KAGGLE = "https://www.kaggle.com/api/v1/datasets"
 KAGGLE_EDGE = "mohamedamineferrag/edgeiiotset-cyber-security-dataset-of-iot-iiot"
 KAGGLE_TII = "daniaherzalla/tii-ssrc-23"
-EDGE_BUNDLE = RAW / "edgeiiotset-cyber-security-dataset-of-iot-iiot.zip"
-EDGE_FULL = RAW / "edge-full"
+EDGE_BUNDLE = DATASET / "Edge-IIoTset" / "Edge-IIoTset.zip"
+EDGE_FULL = DATASET / "Edge-IIoTset" / "edge-full"
 EDGE_PREFIX = "Edge-IIoTset dataset/"
 EDGE_FOLDERS = ("Attack traffic/", "Normal traffic/")   # the per-attack and per-sensor CSVs
 TII_CSV = RAW / "tii" / "data.csv"
@@ -171,7 +172,7 @@ def download() -> None:
     once verified.
     """
     for target, (repo, path) in HF_FILES.items():
-        _fetch(RAW / target, f"https://huggingface.co/datasets/{repo}/resolve/main/{path}",
+        _fetch(DATASET / target, f"https://huggingface.co/datasets/{repo}/resolve/main/{path}",
                _hub_size(repo, path))
     _fetch(TII_CSV, f"{KAGGLE}/download/{KAGGLE_TII}/{urllib.parse.quote('csv/data.csv', safe='')}",
            _kaggle_files(KAGGLE_TII)["csv/data.csv"])

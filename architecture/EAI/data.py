@@ -45,6 +45,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "data" / "raw"
+DATASET = HERE.parent.parent / "dataset"      # the shared raw releases: CICIoT2023, Edge-IIoTset, CICIoMT2024
 WORK = HERE / "data" / "work"           # tshark tables and per-capture fragments
 PROCESSED = HERE / "data" / "processed"  # the paired samples every experiment reads
 
@@ -53,7 +54,7 @@ SEED = 42
 # ---------------------------------------------------------------- sources
 
 KAGGLE = "https://www.kaggle.com/api/v1/datasets/download"
-EDGE_ZIP = RAW / "edgeiiotset-cyber-security-dataset-of-iot-iiot.zip"
+EDGE_ZIP = DATASET / "Edge-IIoTset" / "Edge-IIoTset.zip"
 EDGE_KAGGLE = "mohamedamineferrag/edgeiiotset-cyber-security-dataset-of-iot-iiot"
 EDGE_DIR = "Edge-IIoTset dataset/"
 EDGE_DNN = EDGE_DIR + "Selected dataset for ML and DL/DNN-EdgeIIoT-dataset.csv"
@@ -72,7 +73,7 @@ EDGE_UTC_OFFSET_S = 3600
 
 # CICIoMT2024: UNB hands it out behind a personal-details form; this is the complete release
 # mirrored on Kaggle (one tar.xz, 11.0 GB), of which only the WiFi/MQTT captures below are kept
-CICIOMT_ZIP = RAW / "ciciomt2024-archive.zip"
+CICIOMT_ZIP = DATASET / "CICIoMT2024" / "CICIoMT2024.zip"
 CICIOMT_KAGGLE = "cyberdeeplearning/ciciomt2024"
 CICIOMT_ATTACKS = ("MQTT-DDoS-Publish_Flood", "MQTT-DDoS-Connect_Flood")
 CICIOMT_KEEP = ("Benign",) + CICIOMT_ATTACKS
@@ -187,7 +188,7 @@ def _fetch(dest: Path, url: str) -> None:
 
 def unpack() -> dict[str, Path]:
     """Every capture the experiment reads, as {name: path}, unpacked once into RAW."""
-    out = RAW / "pcap"
+    out = DATASET / "CICIoMT2024" / "pcap"
     out.mkdir(parents=True, exist_ok=True)
     found = {}
     with zipfile.ZipFile(EDGE_ZIP) as z:

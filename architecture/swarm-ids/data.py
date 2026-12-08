@@ -60,13 +60,14 @@ SEED = 42
 
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "data" / "raw"
+DATASET = HERE.parent.parent / "dataset"      # the shared raw releases: CICIoT2023, Edge-IIoTset, CICIoMT2024
 WORK = HERE / "data" / "work"                  # scans of the releases, reused if prepare is rerun
 PROCESSED = HERE / "data" / "processed"
 
 # the releases are read where earlier experiments already put them; nothing is downloaded
-EDGE_FULL = HERE.parent / "centric" / "data" / "raw" / "edge-full"
-CICIOMT_ZIP = HERE.parent / "EAI" / "data" / "raw" / "ciciomt2024-archive.zip"
-CICIOMT_CSV = RAW / "ciciomt-csv"
+EDGE_FULL = DATASET / "Edge-IIoTset" / "edge-full"
+CICIOMT_ZIP = DATASET / "CICIoMT2024" / "CICIoMT2024.zip"
+CICIOMT_CSV = DATASET / "CICIoMT2024" / "csv"
 
 # ---------------------------------------------------------------- sampling
 

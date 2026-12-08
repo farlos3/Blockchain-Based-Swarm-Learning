@@ -65,8 +65,9 @@ CLIP_PERCENTILE = 99.9               # IoT-23: numeric features are clipped here
 DEDUP_POLICY = "exact-records"
 
 RAW = HERE / "data" / "raw"
+DATASET = HERE.parent.parent / "dataset"      # the shared raw releases
 PROCESSED = HERE / "data" / "processed"
-CICIOT_DIR = HERE.parent / "centric" / "data" / "raw" / "cic-neto"
+CICIOT_DIR = DATASET / "CICIoT2023" / "neto"
 IOT_ARCHIVE = RAW / "iot_23_datasets_small.tar.gz"
 IOT_DIR = RAW / "iot23"
 IOT_ARCHIVE_BYTES = 9_373_916_249

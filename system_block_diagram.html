@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  body { margin: 0; background: #fff; }
+  svg { display: block; font-family: "Segoe UI", Arial, sans-serif; }
+  .t  { font-size: 19px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+  .s  { font-size: 14.5px; text-anchor: middle; dominant-baseline: middle; }
+  .w  { fill: #fff; }
+  .d  { fill: #1f2937; }
+  .ln { stroke: #555; stroke-width: 2; fill: none; }
+  .ar { stroke: #555; stroke-width: 2; fill: none; marker-end: url(#ah); }
+  .da { stroke: #555; stroke-width: 2; fill: none; stroke-dasharray: 7 5; marker-end: url(#ah); }
+  .lb { font-size: 13.5px; fill: #444; font-style: italic; }
+  .box { stroke: #666; stroke-width: 1.2; }
+</style></head><body>
+<svg width="1730" height="700" viewBox="0 0 1730 700">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- containers -->
+  <rect x="330" y="250" width="300" height="320" rx="10" fill="#f6f7f9" stroke="#888" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="345" y="272" font-size="16" font-weight="700" fill="#444">Node (×N)</text>
+  <rect x="720" y="30" width="580" height="170" rx="10" fill="#f3e8fb" stroke="#8e44ad" stroke-width="1.5"/>
+  <text x="735" y="52" font-size="16" font-weight="700" fill="#6c3483">Hyperledger Fabric</text>
+
+  <!-- data -->
+  <rect class="box" x="40" y="70" width="210" height="120" fill="#f6a441"/>
+  <text class="t d" x="145" y="96">Datasets</text>
+  <text class="s d" x="145" y="122">CICIoT2023</text>
+  <text class="s d" x="145" y="143">CICIoMT2024</text>
+  <text class="s d" x="145" y="164">Edge-IIoTset</text>
+
+  <rect class="box" x="40" y="290" width="210" height="120" fill="#4a86e8"/>
+  <text class="t w" x="145" y="330">Data Preparation</text>
+  <text class="s w" x="145" y="358">Cleaning</text>
+  <text class="s w" x="145" y="381">IID / non-IID Split</text>
+
+  <rect class="box" x="40" y="560" width="210" height="90" fill="#eeeeee"/>
+  <text class="t d" x="145" y="605">Test Set</text>
+
+  <!-- node -->
+  <rect class="box" x="355" y="290" width="250" height="60" fill="#cfe2f3"/>
+  <text class="t d" x="480" y="320">Local Data</text>
+  <rect class="box" x="355" y="380" width="250" height="60" fill="#0e9aa7"/>
+  <text class="t w" x="480" y="410">Local Training</text>
+  <rect class="box" x="355" y="470" width="250" height="75" fill="#d98880"/>
+  <text class="t w" x="480" y="496">DP</text>
+  <text class="s w" x="480" y="523">Clipping + Noise (σ)</text>
+
+  <!-- fabric -->
+  <rect class="box" x="740" y="65" width="230" height="115" fill="#8e44ad"/>
+  <text class="t w" x="855" y="98">Chaincode</text>
+  <text class="s w" x="855" y="128">Record Hash</text>
+  <text class="s w" x="855" y="152">Elect Leader</text>
+  <rect class="box" x="1030" y="65" width="250" height="115" fill="#b07cc6"/>
+  <text class="t w" x="1155" y="108">Ledger</text>
+  <text class="s w" x="1155" y="138">Hash of every round</text>
+
+  <!-- aggregation -->
+  <rect class="box" x="740" y="300" width="320" height="100" fill="#138d90"/>
+  <text class="t w" x="900" y="335">Leader Node</text>
+  <text class="s w" x="900" y="365">Aggregation (FedAvg)</text>
+  <rect class="box" x="740" y="470" width="320" height="100" fill="#ffd966"/>
+  <text class="t d" x="900" y="520">Global Model</text>
+
+  <!-- evaluation -->
+  <rect class="box" x="1160" y="270" width="230" height="100" fill="#6aa84f"/>
+  <text class="t w" x="1275" y="300">Detection</text>
+  <text class="s w" x="1275" y="328">Accuracy · Precision</text>
+  <text class="s w" x="1275" y="350">Recall · Macro F1</text>
+  <rect class="box" x="1160" y="420" width="230" height="100" fill="#cc4125"/>
+  <text class="t w" x="1275" y="450">MIA Attacker</text>
+  <text class="s w" x="1275" y="478">Attack AUC</text>
+  <text class="s w" x="1275" y="500">TPR @ Low FPR</text>
+
+  <rect class="box" x="1460" y="40" width="240" height="120" fill="#5d6d7e"/>
+  <text class="t w" x="1580" y="75">System Cost</text>
+  <text class="s w" x="1580" y="105">Time · Latency</text>
+  <text class="s w" x="1580" y="128">Communication · CPU/RAM</text>
+
+  <rect class="box" x="1460" y="370" width="240" height="120" fill="#22e0e0"/>
+  <text class="t d" x="1580" y="405">Analysis</text>
+  <text class="s d" x="1580" y="435">Mean ± SD · Statistical Test</text>
+  <text class="s d" x="1580" y="458">CL vs FL vs SL</text>
+
+  <rect x="1460" y="570" width="240" height="100" fill="#eeeeee" stroke="#666" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <text class="t d" x="1580" y="605">Baselines</text>
+  <text class="s d" x="1580" y="635">Local · CL · FL</text>
+
+  <!-- arrows: data -->
+  <path class="ar" d="M145,190 V289"/>
+  <path class="ar" d="M145,410 V559"/>
+  <text class="lb" x="155" y="490">test split</text>
+  <path class="ar" d="M250,320 H354"/>
+  <text class="lb" x="256" y="311">train split</text>
+
+  <!-- arrows: node internals -->
+  <path class="ar" d="M480,350 V379"/>
+  <path class="ar" d="M480,440 V469"/>
+
+  <!-- arrows: swarm round -->
+  <path class="ar" d="M480,250 V122 H739"/>
+  <text class="lb" x="495" y="112">update hash</text>
+  <path class="ar" d="M970,122 H1029"/>
+  <path class="ar" d="M800,180 V299"/>
+  <text class="lb" x="810" y="250">elect</text>
+  <path class="ar" d="M1045,300 V181"/>
+  <text class="lb" x="1053" y="250">global hash</text>
+  <path class="ar" d="M605,507 H680 V350 H739"/>
+  <text class="lb" x="686" y="425">noisy</text>
+  <text class="lb" x="686" y="442">update</text>
+  <path class="ar" d="M900,400 V469"/>
+  <path class="ar" d="M740,540 H631"/>
+  <text class="lb" x="640" y="560">global model</text>
+
+  <!-- arrows: evaluation bus (global model + test set) -->
+  <path class="ln" d="M1060,520 H1110"/>
+  <path class="ln" d="M250,605 H1110 V320"/>
+  <path class="ar" d="M1110,320 H1159"/>
+  <path class="ar" d="M1110,470 H1159"/>
+
+  <!-- arrows: to analysis -->
+  <path class="da" d="M1300,100 H1459"/>
+  <text class="lb" x="1340" y="90">monitor</text>
+  <path class="ar" d="M1580,160 V369"/>
+  <path class="ln" d="M1390,320 H1425 V470 H1390"/>
+  <path class="ar" d="M1425,430 H1459"/>
+  <path class="ar" d="M1580,570 V491"/>
+</svg>
+</body></html>
